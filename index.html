@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEINTRE ACTU SERVICE — Peintres, Emplois & Boutique Bâtiment en Côte d'Ivoire</title>
+  <meta name="description" content="Annuaire géolocalisé des peintres bâtiment, décorateurs et artistes en Côte d'Ivoire. Offres d'emploi et boutique peinture en FCFA." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <meta name="theme-color" content="#c2410c" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Leaflet Interactive Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0">
+
+  <!-- BANDEAU INFO HAUT -->
+  <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 font-medium text-amber-300">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          Côte d’Ivoire — Abidjan, Bouaké, Yamoussoukro, San-Pédro
+        </span>
+        <span class="hidden sm:inline text-slate-500">|</span>
+        <span class="hidden sm:inline">Paiements Mobile Money (Wave, Orange, MTN) • Devise FCFA</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="mailto:noelmagbi09@gmail.com" class="hover:text-white transition flex items-center gap-1">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">noelmagbi09@gmail.com</span>
+        </a>
+        <a href="https://wa.me/2250546428848" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+          +225 05 46 42 88 48
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#accueil" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/logo.svg" alt="Logo PEINTRE ACTU SERVICE" class="w-10 h-10 rounded-xl shadow-sm" />
+        <div>
+          <span class="block font-extrabold text-sm sm:text-base tracking-tight text-slate-900 leading-none">PEINTRE ACTU</span>
+          <span class="block text-[11px] font-bold tracking-widest text-brand-700 uppercase">Service • CI</span>
+        </div>
+      </a>
+
+      <!-- Navigation Desktop -->
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600">
+        <a href="#accueil" data-route="accueil" class="nav-link px-3 py-2 rounded-lg hover:bg-slate-100 transition">Accueil</a>
+        <a href="#peintres" data-route="peintres" class="nav-link px-3 py-2 rounded-lg hover:bg-slate-100 transition">Peintres</a>
+        <a href="#emplois" data-route="emplois" class="nav-link px-3 py-2 rounded-lg hover:bg-slate-100 transition">Offres d’emploi</a>
+        <a href="#boutique" data-route="boutique" class="nav-link px-3 py-2 rounded-lg hover:bg-slate-100 transition">Boutique</a>
+        <a href="#compte" data-route="compte" class="nav-link px-3 py-2 rounded-lg hover:bg-slate-100 transition">Mon Compte</a>
+        <a href="#admin" data-route="admin" class="nav-link px-3 py-2 rounded-lg hover:bg-slate-100 transition inline-flex items-center gap-1">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400"></i>
+          <span>Admin</span>
+        </a>
+      </nav>
+
+      <!-- Actions Droite -->
+      <div class="flex items-center gap-2">
+        <button id="open-cart-btn" type="button" class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition" aria-label="Ouvrir le panier">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="cart-badge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-brand-700 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <a href="#compte" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm transition">
+          <i data-lucide="paintbrush" class="w-4 h-4"></i>
+          <span>Devenir artisan</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEUR VUE PRINCIPALE -->
+  <main id="app-root" class="flex-1"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 mt-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <img src="assets/logo.svg" alt="PEINTRE ACTU SERVICE" class="w-9 h-9 rounded-lg" />
+          <div>
+            <p class="font-extrabold text-white text-sm">PEINTRE ACTU SERVICE</p>
+            <p class="text-xs text-amber-400">Côte d’Ivoire</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          La plateforme ivoirienne qui connecte particuliers, entreprises du bâtiment et maîtres peintres, décorateurs et artistes vérifiés.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-bold text-white text-sm mb-3">Plateforme</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#peintres" class="hover:text-white transition">Annuaire des peintres</a></li>
+          <li><a href="#emplois" class="hover:text-white transition">Offres d’emploi (2 000 FCFA)</a></li>
+          <li><a href="#boutique" class="hover:text-white transition">Boutique peinture & outillage</a></li>
+          <li><a href="#compte" class="hover:text-white transition">Espace Artisan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold text-white text-sm mb-3">Informations & Légal</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#a-propos" class="hover:text-white transition">À propos</a></li>
+          <li><a href="#cgu" class="hover:text-white transition">CGU / CGV & Clause 2 000 FCFA</a></li>
+          <li><a href="#contact" class="hover:text-white transition">Contact & Support</a></li>
+          <li><a href="#admin" class="hover:text-white transition">Espace Administration</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold text-white text-sm mb-3">Contacts Officiels</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li class="flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <a href="https://wa.me/2250546428848" target="_blank" rel="noopener" class="hover:text-white">+225 05 46 42 88 48</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4 text-amber-400 shrink-0"></i>
+            <a href="mailto:noelmagbi09@gmail.com" class="hover:text-white">noelmagbi09@gmail.com</a>
+          </li>
+          <li class="pt-2">
+            <span class="inline-block text-xs px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300">
+              Wave • Orange Money • MTN MoMo
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 py-4 px-4 text-center text-xs text-slate-500">
+      © 2026 PEINTRE ACTU SERVICE — Côte d’Ivoire. Tous droits réservés.
+    </div>
+  </footer>
+
+  <!-- BOUTON FLOTTANT WHATSAPP FIXE ("Recruter maintenant") -->
+  <a
+    href="https://wa.me/2250546428848?text=Bonjour%20PEINTRE%20ACTU%20SERVICE%2C%20je%20souhaite%20recruter%20un%20peintre%20en%20C%C3%B4te%20d%27Ivoire."
+    target="_blank"
+    rel="noopener"
+    class="whatsapp-pulse fixed right-4 bottom-20 md:bottom-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xl transition"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span>Recruter maintenant</span>
+  </a>
+
+  <!-- NAVIGATION MOBILE BAS (Mobile-First) -->
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 grid grid-cols-5 text-[11px] font-semibold text-slate-600 pb-safe shadow-lg">
+    <a href="#accueil" data-route="accueil" class="mobile-nav-link flex flex-col items-center justify-center py-2 gap-0.5">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span>Accueil</span>
+    </a>
+    <a href="#peintres" data-route="peintres" class="mobile-nav-link flex flex-col items-center justify-center py-2 gap-0.5">
+      <i data-lucide="users" class="w-5 h-5"></i>
+      <span>Peintres</span>
+    </a>
+    <a href="#emplois" data-route="emplois" class="mobile-nav-link flex flex-col items-center justify-center py-2 gap-0.5">
+      <i data-lucide="briefcase" class="w-5 h-5"></i>
+      <span>Emplois</span>
+    </a>
+    <a href="#boutique" data-route="boutique" class="mobile-nav-link flex flex-col items-center justify-center py-2 gap-0.5">
+      <i data-lucide="store" class="w-5 h-5"></i>
+      <span>Boutique</span>
+    </a>
+    <a href="#compte" data-route="compte" class="mobile-nav-link flex flex-col items-center justify-center py-2 gap-0.5">
+      <i data-lucide="user-circle" class="w-5 h-5"></i>
+      <span>Compte</span>
+    </a>
+  </nav>
+
+  <!-- PANIER LATÉRAL (DRAWER) -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50">
+    <div id="cart-backdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-fade-up">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-700"></i>
+          Votre Panier
+        </h2>
+        <button id="close-cart-btn" type="button" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="cart-drawer-body" class="flex-1 overflow-y-auto p-5"></div>
+    </aside>
+  </div>
+
+  <!-- MODALE GÉNÉRIQUE -->
+  <div id="app-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div id="app-modal-box" class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="app-modal-title" class="font-bold text-base sm:text-lg text-slate-900"></h3>
+        <button id="app-modal-close" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="app-modal-body" class="p-5 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views-public.js"></script>
+  <script src="js/views-commerce.js"></script>
+  <script src="js/views-dashboards.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

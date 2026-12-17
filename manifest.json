@@ -1,0 +1,18 @@
+{
+  "name": "PEINTRE ACTU SERVICE",
+  "short_name": "Peintre Actu",
+  "description": "Annuaire des peintres, offres d'emploi et boutique bâtiment en Côte d'Ivoire.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#c2410c",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
